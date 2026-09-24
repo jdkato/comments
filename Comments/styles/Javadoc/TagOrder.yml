@@ -1,0 +1,34 @@
+# Tags come in the order the Javadoc guide gives: @param, @return, @throws.
+# https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
+extends: existence
+message: "Order the tags @param, @return, then @throws."
+link: https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
+level: warning
+scope: comment.block.java
+nonword: true
+raw:
+  - '(?s)@returns?\b.*@param\b|(?s)@(?:throws|exception)\b.*@(?:param|returns?)\b'
+
+tests:
+  - name: fires
+    format: java
+    input: |
+      /**
+       * Adds two numbers.
+       * @return the sum
+       * @param a the first
+       */
+
+    want: |
+      3:4:Javadoc.TagOrder:Order the tags @param, @return, then @throws.
+  - name: clean
+    format: java
+    input: |
+      /**
+       * Adds two numbers.
+       * @param a the first
+       * @return the sum
+       * @throws IllegalArgumentException if a is negative
+       */
+
+    want: ""

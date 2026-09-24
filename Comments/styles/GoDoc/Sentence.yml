@@ -1,0 +1,29 @@
+# A doc comment is a complete sentence, and a sentence ends with a period.
+# A short remark on a line of code is left alone: the rule reads only a
+# comment that opens with a capital letter and runs to four words or more.
+# https://go.dev/doc/comment
+extends: existence
+message: "A doc comment is a complete sentence: end it with a period."
+link: https://go.dev/doc/comment
+level: warning
+scope: comment.go
+nonword: true
+raw:
+  - '^[A-Z](?:\S*\s+){3,}\S*[^.!?:\s]\s*$'
+
+tests:
+  - name: fires
+    format: go
+    input: |
+      // Add returns the sum of a and b
+      func Add(a, b int) int { return a + b }
+
+    want: |
+      1:4:GoDoc.Sentence:A doc comment is a complete sentence: end it with a period.
+  - name: clean
+    format: go
+    input: |
+      // Add returns the sum of a and b.
+      func Add(a, b int) int { return a + b } // fast path
+
+    want: ""

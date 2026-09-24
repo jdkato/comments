@@ -1,0 +1,31 @@
+# A deprecation is a paragraph that begins "Deprecated: ", which is what
+# gopls, staticcheck, and pkg.go.dev read. Said any other way, the tools
+# miss it.
+# https://go.dev/wiki/Deprecated
+extends: existence
+message: "Mark deprecation with a 'Deprecated: ' paragraph, which the tools read."
+link: https://go.dev/wiki/Deprecated
+level: warning
+scope: comment.go
+nonword: true
+raw:
+  - '(?i)\b(?:is|are|was|were|has been|have been|now) deprecated\b'
+
+tests:
+  - name: fires
+    format: go
+    input: |
+      // Add is deprecated; use Sum.
+      func Add(a, b int) int { return a + b }
+
+    want: |
+      1:8:GoDoc.Deprecated:Mark deprecation with a 'Deprecated: ' paragraph, which the tools read.
+  - name: clean
+    format: go
+    input: |
+      // Add returns the sum.
+      //
+      // Deprecated: use Sum.
+      func Add(a, b int) int { return a + b }
+
+    want: ""

@@ -1,0 +1,34 @@
+# A tag with nothing after it: the name is in the signature already, and
+# the tag was there to say what it means.
+# https://kotlinlang.org/docs/kotlin-doc.html
+extends: existence
+message: "'%s' says nothing. Describe it, or drop the tag."
+link: https://kotlinlang.org/docs/kotlin-doc.html
+level: error
+scope: comment.block.kt
+nonword: true
+raw:
+  - '@(?:param|property)\s+\w+\s*(?:@|$)|@(?:returns?|constructor)\s*(?:@|$)|@(?:throws|exception)\s+[\w.]+\s*(?:@|$)'
+
+tests:
+  - name: fires
+    format: kt
+    input: |
+      /**
+       * Adds two numbers.
+       * @param a
+       * @return
+       */
+
+    want: |
+      3:4:KDoc.EmptyTag:'@param a @' says nothing. Describe it, or drop the tag.
+  - name: clean
+    format: kt
+    input: |
+      /**
+       * Adds two numbers.
+       * @param a the first
+       * @return the sum
+       */
+
+    want: ""

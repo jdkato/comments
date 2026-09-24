@@ -1,0 +1,28 @@
+# A package comment reads "Package name ...", with the capital: it is the
+# sentence godoc shows at the top of the page.
+# https://go.dev/doc/comment#package
+extends: existence
+message: "A package comment reads 'Package name ...'."
+link: https://go.dev/doc/comment#package
+level: warning
+scope: comment.go
+nonword: true
+raw:
+  - '^(?:package\s+\w+|This package\b)'
+
+tests:
+  - name: fires
+    format: go
+    input: |
+      // package probe does things.
+      package probe
+
+    want: |
+      1:4:GoDoc.Package:A package comment reads 'Package name ...'.
+  - name: clean
+    format: go
+    input: |
+      // Package probe does things.
+      package probe
+
+    want: ""

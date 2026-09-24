@@ -1,0 +1,30 @@
+# A doc comment describes what the thing does, not that it is a thing:
+# "Adds two numbers", not "This method adds two numbers".
+# https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
+extends: existence
+message: "Say what it does, not '%s'."
+link: https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
+level: warning
+scope: comment.block.java
+ignorecase: true
+tokens:
+  - '^\s*this (?:method|function|class|constructor|property|field|interface|object)\b'
+
+tests:
+  - name: fires
+    format: java
+    input: |
+      /**
+       * This method adds two numbers.
+       */
+
+    want: |
+      2:4:Javadoc.This:Say what it does, not 'This method'.
+  - name: clean
+    format: java
+    input: |
+      /**
+       * Adds two numbers.
+       */
+
+    want: ""

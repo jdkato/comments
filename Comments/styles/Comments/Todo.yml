@@ -1,0 +1,29 @@
+# A TODO with no owner is a note to nobody. Google's style guides for Go,
+# Java, and C++ ask for the owner or the issue in parentheses, TODO(name):
+# or TODO(#123):, so the note can be followed up.
+# https://google.github.io/styleguide/go/best-practices#todos
+extends: existence
+message: "'%s' names no owner. Write TODO(name): or TODO(#issue): so it can be followed up."
+link: https://google.github.io/styleguide/go/best-practices#todos
+level: warning
+scope: comment
+nonword: true
+raw:
+  - '\bTODO(?:[^(\w]|$)'
+
+tests:
+  - name: fires
+    format: go
+    input: |
+      // TODO fix the cache
+      var x = 1
+
+    want: |
+      1:4:Comments.Todo:'TODO ' names no owner. Write TODO(name): or TODO(#issue): so it can be followed up.
+  - name: clean
+    format: go
+    input: |
+      // TODO(jdkato): fix the cache
+      var x = 1
+
+    want: ""

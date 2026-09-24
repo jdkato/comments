@@ -1,0 +1,32 @@
+# The first sentence of a doc comment is the summary the tools show on
+# their own, and a summary ends with a period.
+# https://kotlinlang.org/docs/kotlin-doc.html
+extends: existence
+message: "The first sentence is the summary the tools show; end it with a period."
+link: https://kotlinlang.org/docs/kotlin-doc.html
+level: warning
+scope: comment.block.kt
+nonword: true
+raw:
+  - '^\s*[A-Z][^.!?@]*(?:@|$)'
+
+tests:
+  - name: fires
+    format: kt
+    input: |
+      /**
+       * Adds two numbers
+       * @param a the first
+       */
+
+    want: |
+      1:4:KDoc.Summary:The first sentence is the summary the tools show; end it with a period.
+  - name: clean
+    format: kt
+    input: |
+      /**
+       * Adds two numbers.
+       * @param a the first
+       */
+
+    want: ""

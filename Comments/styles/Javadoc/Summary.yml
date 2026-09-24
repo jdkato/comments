@@ -1,0 +1,32 @@
+# The first sentence of a doc comment is the summary the tools show on
+# their own, and a summary ends with a period.
+# https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
+extends: existence
+message: "The first sentence is the summary the tools show; end it with a period."
+link: https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
+level: warning
+scope: comment.block.java
+nonword: true
+raw:
+  - '^\s*[A-Z][^.!?@]*(?:@|$)'
+
+tests:
+  - name: fires
+    format: java
+    input: |
+      /**
+       * Adds two numbers
+       * @param a the first
+       */
+
+    want: |
+      1:3:Javadoc.Summary:The first sentence is the summary the tools show; end it with a period.
+  - name: clean
+    format: java
+    input: |
+      /**
+       * Adds two numbers.
+       * @param a the first
+       */
+
+    want: ""

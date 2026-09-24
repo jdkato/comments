@@ -1,0 +1,26 @@
+# FIXME, XXX, and HACK are TODOs by another name, and the tools that collect
+# TODOs miss them.
+extends: substitution
+message: "Use 'TODO(name):' instead of '%s', so the note is collected with the rest."
+level: suggestion
+scope: comment
+nonword: true
+swap:
+  '\b(?:FIXME|XXX|HACK)\b': TODO(name)
+
+tests:
+  - name: fires
+    format: go
+    input: |
+      // FIXME the cache is wrong
+      var x = 1
+
+    want: |
+      1:4:Comments.Markers:Use 'TODO(name):' instead of 'TODO(name)', so the note is collected with the rest.
+  - name: clean
+    format: go
+    input: |
+      // TODO(jdkato): the cache is wrong
+      var x = 1
+
+    want: ""

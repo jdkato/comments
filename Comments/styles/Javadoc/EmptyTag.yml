@@ -1,0 +1,34 @@
+# A tag with nothing after it: the name is in the signature already, and
+# the tag was there to say what it means.
+# https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
+extends: existence
+message: "'%s' says nothing. Describe it, or drop the tag."
+link: https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
+level: error
+scope: comment.block.java
+nonword: true
+raw:
+  - '@(?:param|property)\s+\w+\s*(?:@|$)|@(?:returns?|constructor)\s*(?:@|$)|@(?:throws|exception)\s+[\w.]+\s*(?:@|$)'
+
+tests:
+  - name: fires
+    format: java
+    input: |
+      /**
+       * Adds two numbers.
+       * @param a
+       * @return
+       */
+
+    want: |
+      3:4:Javadoc.EmptyTag:'@param a @' says nothing. Describe it, or drop the tag.
+  - name: clean
+    format: java
+    input: |
+      /**
+       * Adds two numbers.
+       * @param a the first
+       * @return the sum
+       */
+
+    want: ""

@@ -1,0 +1,28 @@
+# A doc comment starts with the name it documents, "Add returns", so that
+# the reader, and godoc's search, sees the name first.
+# https://go.dev/doc/comment#func
+extends: existence
+message: "Start with the name it documents, not '%s'."
+link: https://go.dev/doc/comment#func
+level: warning
+scope: comment.go
+ignorecase: true
+tokens:
+  - '^\s*this (?:function|method|type|struct|package|interface|variable|constant)\b'
+
+tests:
+  - name: fires
+    format: go
+    input: |
+      // This function returns the sum.
+      func Add(a, b int) int { return a + b }
+
+    want: |
+      1:4:GoDoc.This:Start with the name it documents, not 'This function'.
+  - name: clean
+    format: go
+    input: |
+      // Add returns the sum.
+      func Add(a, b int) int { return a + b }
+
+    want: ""
