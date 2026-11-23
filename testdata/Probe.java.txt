@@ -1,4 +1,4 @@
-fixtures/Probe.java:1:3:Javadoc.Summary:The first sentence is the summary the tools show; end it with a period.
+fixtures/Probe.java:2:4:Javadoc.Summary:The first sentence is the summary the tools show; end it with a period.
 fixtures/Probe.java:2:4:Javadoc.This:Say what it does, not 'This class'.
 fixtures/Probe.java:7:8:Javadoc.EmptyTag:'@return @' says nothing. Describe it, or drop the tag.
 fixtures/Probe.java:7:8:Javadoc.TagOrder:Order the tags @param, @return, then @throws.

@@ -8,7 +8,7 @@ level: warning
 scope: comment.block.java
 nonword: true
 raw:
-  - '^\s*[A-Z][^.!?@]*(?:@|$)'
+  - '(?<=^\s*)[A-Z][^.!?@]*(?:@|$)'
 
 tests:
   - name: fires
@@ -20,7 +20,7 @@ tests:
        */
 
     want: |
-      1:3:Javadoc.Summary:The first sentence is the summary the tools show; end it with a period.
+      2:4:Javadoc.Summary:The first sentence is the summary the tools show; end it with a period.
   - name: clean
     format: java
     input: |

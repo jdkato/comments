@@ -21,6 +21,18 @@ root=$(cd "$(dirname "$0")" && pwd)
 vale=${VALE:-vale}
 mkdir -p "$root/testdata"
 
+# Vale 3.27 and later parse code with grammars that `vale sync` downloads. The
+# fixtures need Go, Java, and Kotlin's, read from a temporary directory so
+# none lands in the package. GRAMMARS points at another release's assets.
+grammars=$(mktemp -d)
+trap 'rm -rf "$grammars"' EXIT
+url=${GRAMMARS:-https://github.com/vale-cli/vale/releases/latest/download}
+for g in go java kotlin; do
+	curl -sSfL "$url/grammar-$g.zip" -o "$grammars/$g.zip"
+	unzip -qjo "$grammars/$g.zip" "*/$g.wasm" -d "$grammars"
+done
+export VALE_GRAMMARS_PATH="$grammars"
+
 # The in-source cases.
 (cd "$root" && "$vale" test --coverage Comments/styles) || status=1
 
