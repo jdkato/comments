@@ -16,7 +16,7 @@ Requires Vale 3.23.0 or later.
 
 ```ini
 StylesPath = styles
-Packages = https://github.com/jdkato/comments/releases/latest/download/Comments.zip
+Packages = Comments
 
 [*.go]
 BasedOnStyles = Comments, GoDoc
@@ -34,6 +34,10 @@ BasedOnStyles = Comments
 ```console
 $ vale sync
 ```
+
+`Comments` is in the [package library](https://vale.sh/explorer), so the
+name is enough. To pin a version, give its release URL instead:
+`https://github.com/jdkato/comments/releases/download/<version>/Comments.zip`.
 
 | Style | What it checks |
 | ----- | -------------- |
