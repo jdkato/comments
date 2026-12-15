@@ -5,7 +5,7 @@ extends: existence
 message: "Start with the name it documents, not '%s'."
 link: https://go.dev/doc/comment#func
 level: warning
-scope: comment.go
+scope: comment.doc
 ignorecase: true
 tokens:
   - '^\s*this (?:function|method|type|struct|package|interface|variable|constant)\b'

@@ -5,7 +5,7 @@ extends: existence
 message: "Say what it does, not '%s'."
 link: https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
 level: warning
-scope: comment.block.java
+scope: comment.doc.java
 ignorecase: true
 tokens:
   - '^\s*this (?:method|function|class|constructor|property|field|interface|object)\b'

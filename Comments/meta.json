@@ -1,6 +1,6 @@
 {
   "feed": "https://github.com/jdkato/comments/releases.atom",
-  "vale_version": ">=3.23.0",
+  "vale_version": ">=3.32.0",
   "license_files": [
     "LICENSE"
   ]

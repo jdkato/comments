@@ -5,7 +5,7 @@ extends: existence
 message: "'%s' says nothing. Describe it, or drop the tag."
 link: https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
 level: error
-scope: comment.block.java
+scope: comment.doc.java
 nonword: true
 raw:
   - '@(?:param|property)\s+\w+\s*(?:@|$)|@(?:returns?|constructor)\s*(?:@|$)|@(?:throws|exception)\s+[\w.]+\s*(?:@|$)'

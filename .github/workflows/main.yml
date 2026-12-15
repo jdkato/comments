@@ -24,7 +24,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      VALE_VERSION: 3.28.1
+      VALE_VERSION: 3.32.0
     steps:
       - uses: actions/checkout@v4
 

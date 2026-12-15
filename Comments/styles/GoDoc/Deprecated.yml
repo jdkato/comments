@@ -6,7 +6,7 @@ extends: existence
 message: "Mark deprecation with a 'Deprecated: ' paragraph, which the tools read."
 link: https://go.dev/wiki/Deprecated
 level: warning
-scope: comment.go
+scope: comment.doc
 nonword: true
 raw:
   - '(?i)\b(?:is|are|was|were|has been|have been|now) deprecated\b'

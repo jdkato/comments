@@ -5,7 +5,7 @@ extends: existence
 message: "The first sentence is the summary the tools show; end it with a period."
 link: https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
 level: warning
-scope: comment.block.java
+scope: comment.doc.java
 nonword: true
 raw:
   - '(?<=^\s*)[A-Z][^.!?@]*(?:@|$)'

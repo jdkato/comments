@@ -4,7 +4,7 @@ extends: existence
 message: "Order the tags @param, @return, then @throws."
 link: https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html
 level: warning
-scope: comment.block.java
+scope: comment.doc.java
 nonword: true
 raw:
   - '(?s)@returns?\b.*@param\b|(?s)@(?:throws|exception)\b.*@(?:param|returns?)\b'

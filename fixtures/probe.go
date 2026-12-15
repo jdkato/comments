@@ -12,3 +12,9 @@ func Sum(a, b int) int {
 	// }
 	return a + b // FIXME
 }
+
+// Point is a place on the plane.
+type Point struct {
+	X int // The distance along the horizontal axis
+	Y int
+}

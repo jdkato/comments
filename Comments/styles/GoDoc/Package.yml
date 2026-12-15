@@ -5,7 +5,7 @@ extends: existence
 message: "A package comment reads 'Package name ...'."
 link: https://go.dev/doc/comment#package
 level: warning
-scope: comment.go
+scope: comment.doc
 nonword: true
 raw:
   - '^(?:package\s+\w+|This package\b)'

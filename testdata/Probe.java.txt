@@ -3,3 +3,4 @@ fixtures/Probe.java:2:4:Javadoc.This:Say what it does, not 'This class'.
 fixtures/Probe.java:7:8:Javadoc.EmptyTag:'@return @' says nothing. Describe it, or drop the tag.
 fixtures/Probe.java:7:8:Javadoc.TagOrder:Order the tags @param, @return, then @throws.
 fixtures/Probe.java:10:55:Comments.Todo:'TODO ' names no owner. Write TODO(name): or TODO(#issue): so it can be followed up.
+fixtures/Probe.java:17:9:Javadoc.Summary:The first sentence is the summary the tools show; end it with a period.

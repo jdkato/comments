@@ -5,7 +5,7 @@ extends: existence
 message: "Say what it does, not '%s'."
 link: https://kotlinlang.org/docs/kotlin-doc.html
 level: warning
-scope: comment.block.kt
+scope: comment.doc.kt
 ignorecase: true
 tokens:
   - '^\s*this (?:method|function|class|constructor|property|field|interface|object)\b'

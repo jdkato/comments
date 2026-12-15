@@ -12,7 +12,7 @@ every language Vale [extracts comments from](https://docs.vale.sh/formats/code).
 
 ## Install
 
-Requires Vale 3.23.0 or later.
+Requires Vale 3.32.0 or later.
 
 ```ini
 StylesPath = styles

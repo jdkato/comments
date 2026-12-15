@@ -11,3 +11,9 @@ func Sum(a, b int) int {
 	// TODO(jdkato): make this faster.
 	return a + b // slow path
 }
+
+// Point is a place on the plane.
+type Point struct {
+	X int // The distance along the horizontal axis
+	Y int
+}
