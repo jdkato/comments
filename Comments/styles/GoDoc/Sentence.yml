@@ -10,7 +10,7 @@ level: warning
 scope: comment.doc
 nonword: true
 raw:
-  - '^[A-Z](?:\S*\s+){3,}\S*[^.!?:\s]\s*$'
+  - '^[A-Z]\S*(?:\s+\S+){2,}\s+\S*[^.!?:\s]\s*$'
 
 tests:
   - name: fires
